@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>For Dukaa ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    font-family: sans-serif;
+}
+
+.container {
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+.question {
+    font-size: 2rem;
+    margin: 20px 0;
+}
+
+.buttons {
+    position: relative;
+    height: 120px;
+}
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.yes {
+    background: #ff4d6d;
+}
+
+.no {
+    background: #888;
+    position: absolute;
+}
+
+/* Letter */
+.letter {
+    display: none;
+    max-width: 420px;
+    margin-top: 20px;
+    background: rgba(0,0,0,0.4);
+    padding: 20px;
+    border-radius: 15px;
+    line-height: 1.6;
+    font-size: 18px;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+    0% {transform: translateY(-10vh);}
+    100% {transform: translateY(110vh);}
+}
+
+/* Timer */
+.timer {
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>❤️ Dukaa</h1>
+    <div class="question">Чи надад хайртай юу?</div>
+
+    <div class="buttons">
+        <button class="yes" onclick="startLove()">Тийм</button>
+        <button class="no" id="noBtn">Үгүй</button>
+    </div>
+
+    <div class="letter" id="letter"></div>
+    <div class="timer" id="timer"></div>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// No button зугтана
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 200 - 100;
+    noBtn.style.transform = translate(${x}px, ${y}px);
+});
+
+// ❤️ HEARTS
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 3000);
+}
+
+// ✨ Typing effect text
+const text = `Dukaa...
+
+Би чамд үнэхээр их хайртай.
+Чи миний хувьд зүгээр нэг хүн биш,
+миний 7 минут минь шүү ❤️
+
+Чамтай байхад бүх зүйл илүү гоё болдог.
+Чамайг харах болгонд сэтгэл тайвширдаг.
+
+Зүгээр л...
+чи мэдээсэй гэж хүссэн юм. 💫`;
+
+let i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("letter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+
+// ⏱️ 7 minute timer (fun effect)
+let seconds = 420;
+function startTimer() {
+    const timer = document.getElementById("timer");
+    setInterval(() => {
+        let min = Math.floor(seconds / 60);
+        let sec = seconds % 60;
+        timer.innerText = ⏳ ${min}:${sec < 10 ? "0" : ""}${sec} left of my love for you;
+        if (seconds > 0) seconds--;
+    }, 1000);
+}
+
+// 💖 YES CLICK
+function startLove() {
+    document.getElementById("letter").style.display = "block";
+
+    // music play
+    document.getElementById("music").play();
+
+    // typing
+    typeWriter();
+
+    // hearts
+    setInterval(createHeart, 200);
+
+    // timer
+    startTimer();
+}
+</script>
+
+</body>
+</html>
